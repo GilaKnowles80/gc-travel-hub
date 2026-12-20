@@ -314,7 +314,7 @@ export default function Flights() {
             </div>
 
             {/* Search Form Card */}
-            <Card className="p-6 bg-white/95 backdrop-blur rounded-2xl overflow-visible relative z-10">
+            <Card className="p-6 bg-white/95 backdrop-blur rounded-2xl overflow-visible relative z-10 text-slate-900">
               {geoDetecting && (
                 <div className="flex items-center gap-2 text-xs text-amber-600 bg-amber-50 rounded-lg px-3 py-2 mb-4">
                   <div className="w-3 h-3 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
@@ -535,7 +535,7 @@ export default function Flights() {
                 <Button
                   onClick={handleSearch}
                   disabled={isLoading || !canSearch}
-                  className="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold h-11 rounded-lg px-6"
+                  className={`w-full font-bold h-11 rounded-lg px-6 disabled:opacity-100 ${isLoading ? "bg-amber-100 text-slate-900" : "bg-amber-500 hover:bg-amber-600 text-white"}`}
                 >
                   <Search className="w-4 h-4 mr-2" />
                   {isLoading ? "Searching..." : "Search Flights"}

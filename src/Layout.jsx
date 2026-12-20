@@ -21,7 +21,7 @@ import CookieConsent from "@/components/gdpr/CookieConsent";
 import AdBanner from "@/components/ads/AdBanner";
 import GoogleAdsTracking from "@/components/tracking/GoogleAdsTracking";
 import GoogleTagManager from "@/components/tracking/GoogleTagManager";
-import { AdminModeProvider, useAdminMode } from "@/components/admin/AdminModeContext";
+import { AdminModeProvider, AdminModeContext } from "@/components/admin/AdminModeContext";
 import AdminSearchSoundAlert from "@/components/admin/AdminSearchSoundAlert";
 import ViewModeSwitcher from "@/components/admin/ViewModeSwitcher";
 import { queryClientInstance } from "@/lib/query-client";
@@ -69,16 +69,9 @@ function LayoutContent({ children, currentPageName }) {
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
   
-  let adminMode = false;
-  let toggleAdminMode = () => {};
-  
-  try {
-    const adminContext = useAdminMode();
-    adminMode = adminContext.adminMode;
-    toggleAdminMode = adminContext.toggleAdminMode;
-  } catch (e) {
-    // Hook not available, use defaults
-  }
+  const adminContext = React.useContext(AdminModeContext);
+  const adminMode = adminContext?.adminMode ?? false;
+  const toggleAdminMode = adminContext?.toggleAdminMode ?? (() => {});
   const adminMenuRef = React.useRef(null);
   const [supplierSubMenuOpen, setSupplierSubMenuOpen] = useState(false);
   const BOTTOM_NAV_TABS = ["Home", "Tours", "Flights", "MyBookings", "Profile"];

@@ -156,7 +156,7 @@ export default function AirportInput({ value, onChange, placeholder = "Search ai
           onChange={handleInput}
           onFocus={handleFocus}
           placeholder={placeholder}
-          className="pl-9 pr-3"
+          className="pl-9 pr-3 text-slate-900 placeholder:text-slate-400"
           autoComplete="off"
         />
         {loading && (

@@ -86,7 +86,7 @@ export default function DiscoverFlights({ onSelectFlight }) {
 
     return (
         <div className="space-y-6">
-            <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
+            <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 text-slate-900">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                         <Sparkles className="w-5 h-5 text-purple-600" />
